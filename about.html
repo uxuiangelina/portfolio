@@ -313,6 +313,52 @@
   .achieve-link svg{ width:13px; height:13px; transition:transform .3s var(--ease); }
   .achieve-card:hover .achieve-link svg{ transform:translateX(4px); }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#fff;--bg-alt:#f3f4f6;--text:#14161c;--text-2:#5d616c;--accent:#2f45d6;--accent-2:#8fa0ff;--line:#e4e5ea;--dark-bg:#14161c;--radius:12px}
+body,h1,h2,h3,h4,button,input{font-family:Manrope,system-ui,sans-serif!important}
+html,body,body *{cursor:revert}a,button,.case-card{cursor:pointer}
+.cursor,.cursor-label,.progress,.hero-blob,.eyebrow,.section-num{display:none!important}
+.wrap{max-width:1200px;padding-left:40px;padding-right:40px}
+html,body{overflow-x:clip}img{max-width:100%}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px max(40px,calc(50% - 560px));background:#fff;font-size:15px;font-weight:600}
+.top a{color:#14161c;text-decoration:none}.top nav{position:static;display:flex;gap:36px;padding:0;background:none;border:0}.top details{display:none}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:22px}
+h1{letter-spacing:-.035em!important;line-height:1.1!important}h2{letter-spacing:-.025em!important}
+.btn{border-radius:99px!important;border:0!important;box-shadow:none!important}.btn-primary{background:#2f45d6!important;color:#fff!important}
+.tag,.hero-tag{background:#f3f4f6!important;color:#5d616c!important;border:0!important}
+.case-head{padding-top:72px!important}.case-title{font-size:clamp(34px,5vw,64px)!important;max-width:18em}.case-lead{font-size:20px!important;max-width:60ch}
+.case-cover{border:0!important;border-radius:20px!important;background:#f3f4f6;overflow:hidden;box-shadow:none!important}
+.case-body .wrap:not(.wrap-wide){max-width:840px}.case-body{font-size:18px;line-height:1.7}
+.case-body h2{font-size:clamp(26px,3vw,36px)!important;margin:96px 0 24px!important}.case-body h2:first-child{margin-top:48px!important}
+.case-body img,.carousel,.car-slide img,.inline-img{border-radius:12px;box-shadow:none!important;border:0!important}
+.contrib{background:#e9ecfc!important;color:#14161c!important;border-radius:20px!important;padding:48px!important}.contrib::before{display:none}
+.contrib-label{color:#2f45d6!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+.contrib-title{color:#14161c!important;font-size:26px!important}.contrib-list b{color:#14161c!important}.contrib-list span{color:#5d616c!important;font-size:15px!important}
+.contrib-list li{border-color:#cdd2f3!important}.contrib-list li::before{color:#2f45d6!important}
+.see-also,.case-footer{border:0!important}.see-also{padding-top:96px;padding-bottom:96px}
+.rel-card,.case-card,.achieve-card,.testi-card,.story-card,.status-card,.mt-item,.mt-project,.hb-main,.hb-person,.hb-photo,.filter-btn{border-color:transparent!important;box-shadow:none!important}
+.case-card,.rel-card,.achieve-card,.testi-card{background:#f3f4f6!important;border-radius:20px!important;overflow:hidden}
+.filter-btn{background:#f3f4f6!important;border-radius:99px!important}
+body>header:not(.top){padding-top:72px!important}
+.about-hero{padding:72px 0 64px!important;min-height:0!important}
+section{border:0!important}
+.marquee-section{background:#f3f4f6!important;padding:40px 0!important}.marquee-section~.marquee-section,.marquee-list[aria-hidden]{display:none!important}
+.marquee-section,.marquee-track{-webkit-mask-image:none!important;mask-image:none!important}
+.marquee-track{animation:none!important;width:auto!important;transform:none!important;display:block!important}
+.marquee-list{flex-wrap:wrap!important;white-space:normal!important;max-width:1200px;margin:auto;padding:0 40px!important;gap:16px 32px!important;font-size:14px}
+.marquee-list>*{white-space:normal!important}
+.status-banner{padding:96px 0 0!important}
+footer.end{background:#14161c;color:#fff;padding:112px 0 40px}footer.end .w{max-width:1200px;margin:auto;padding:0 40px}
+footer.end h2{font-size:clamp(34px,5vw,64px);color:#fff;margin:0 0 20px}footer.end p{color:#b9bcc6;margin:0 0 36px}
+footer.end .btns{display:flex;gap:12px;flex-wrap:wrap}footer.end .btn{padding:16px 28px;background:#2f45d6;color:#fff;font-weight:700;font-size:15px}footer.end .alt{background:#2a2d36}
+footer.end span,footer.end a{color:#fff;text-decoration:none}.foot{display:flex;justify-content:space-between;margin-top:96px;font-size:14px}
+@media(max-width:760px){.wrap,footer.end .w{padding-left:20px;padding-right:20px}.top{padding:20px}.top>nav{display:none}.top details{display:block}
+summary{list-style:none;font-size:22px}summary::-webkit-details-marker{display:none}
+details[open] .menu{position:fixed;inset:0;height:100vh;background:#14161c;padding:120px 20px;display:flex;flex-direction:column;gap:28px;font-size:30px;font-weight:800;z-index:9}
+.top .menu a{color:#fff}.menu .logo{position:absolute;top:20px;left:20px;font-size:15px}.menu .brand img{filter:brightness(0) invert(1)}
+details[open] summary{position:fixed;right:20px;top:18px;z-index:10;color:#fff;font-size:0}details[open] summary::after{content:"×";font-size:32px}
+.contrib{padding:28px 22px!important}.marquee-list{padding:0 20px!important}}
+</style>
 </head>
 <body>
 
@@ -320,44 +366,8 @@
 <div class="cursor-label" id="cursorLabel"></div>
 <div class="progress" id="progress"></div>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="index.html" data-cursor="hover">
-      <span class="logo-circle"><img src="files/logo.svg" alt="" class="logo-mark"></span>
-      <div class="logo-text">
-        <span class="logo-name">Ангелина&nbsp;Масалова</span>
-        <span class="logo-role">UX/UI&nbsp;Designer</span>
-      </div>
-    </a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="cases.html">Кейсы</a></li>
-        <li><a href="about.html">Обо&nbsp;мне</a></li>
-      </ul>
-      <a href="files/Angelina_Masalova_CV.pdf" download class="nav-cta" data-cursor="hover">Скачать&nbsp;CV</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span>
-      </button>
-    </div>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a class="logo mm-logo" href="index.html">
-    <span class="logo-circle"><img src="files/logo.svg" alt="" class="logo-mark"></span>
-    <div class="logo-text">
-      <span class="logo-name">Ангелина&nbsp;Масалова</span>
-      <span class="logo-role">UX/UI&nbsp;Designer</span>
-    </div>
-  </a>
-  <a href="cases.html">Кейсы</a>
-  <a href="about.html">Обо&nbsp;мне</a>
-  <a href="files/Angelina_Masalova_CV.pdf" download class="nav-cta">Скачать&nbsp;CV</a>
-  <div class="mm-contacts">
-    <a href="mailto:uxuiangelina@yandex.ru">E-mail</a>
-    <a href="https://t.me/uxuiangelina" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://wa.me/79996941608" target="_blank" rel="noopener">Whatsapp</a>
-  </div>
-</div>
+<header class="top" id="nav"><a class="brand" href="index.html"><img src="files/logo.svg" alt="" width="22">Ангелина Масалова</a><nav><a href="cases.html">Кейсы</a><a href="about.html">Обо мне</a><a href="files/Angelina_Masalova_CV.pdf" download>Скачать CV</a></nav>
+<details><summary aria-label="Меню">☰</summary><div class="menu"><a class="logo brand" href="index.html"><img src="files/logo.svg" alt="" width="22">Ангелина Масалова</a><a href="cases.html">Кейсы</a><a href="about.html">Обо мне</a><a href="files/Angelina_Masalova_CV.pdf" download>Скачать CV</a><a href="https://t.me/uxuiangelina">Telegram</a></div></details></header>
 <header class="about-hero">
   <div class="hero-blob blob-1"></div>
   <div class="hero-blob blob-2"></div>
@@ -484,23 +494,7 @@
   </div>
 </section>
 
-<section class="status-banner">
-  <div class="wrap">
-    <div class="status-card">
-      <div class="status-grid">
-        <div class="status-compact">
-          <h2>Ищу&nbsp;full-time позицию UX/UI Designer</h2>
-          <div class="status-modes">Готова присоединиться в&nbsp;течение ~1&nbsp;недели после оффера</div>
-          <p>Работаю с&nbsp;широким спектром задач&nbsp;— от&nbsp;продуктового дизайна и&nbsp;сложных интерфейсов до&nbsp;лендингов и&nbsp;корпоративных сайтов</p>
-          <div class="status-actions">
-            <a href="files/Angelina_Masalova_CV.pdf" download class="btn btn-cv" data-cursor="hover">Скачать CV</a>
-            <a href="https://t.me/uxuiangelina" class="btn btn-ghost-dark" data-cursor="hover">Написать в&nbsp;Telegram</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="story">
   <div class="wrap">
@@ -547,23 +541,7 @@
       <div class="mt-item">
         <div class="mt-date">2025&nbsp;— сейчас</div>
         <div class="mt-role"><b>Efimov</b><span>— Senior UX/UI Designer</span></div>
-        <div class="mt-block duties">
-          <div class="mt-label">Обязанности</div>
-          <ul>
-            <li>Участвовала в&nbsp;формировании структуры продукта, пользовательских сценариев, UX-архитектуры и&nbsp;дизайн-систем&nbsp;— роль вышла за&nbsp;пределы UI</li>
-            <li>Работала с&nbsp;продуктами, где пользователь должен одновременно понимать данные, принимать решения и&nbsp;проходить сложные последовательности действий: B2B/B2C-сервисы, mobile, финтех и&nbsp;юридические сценарии</li>
-          </ul>
-        </div>
-        <div class="mt-block ach">
-          <div class="mt-label">Достижения</div>
-          <ul>
-            <li>Кейсы агентства и&nbsp;реализованные проекты получили множество наград и&nbsp;призовых мест в&nbsp;«Рейтинге рунета»</li>
-            <li>Спроектировала fintech-сервис «Контракт» с&nbsp;нуля&nbsp;— от&nbsp;продуктовой логики и&nbsp;UX-архитектуры до&nbsp;готовых интерфейсов для&nbsp;разработки</li>
-            <li>Разрабатывала масштабируемые дизайн-системы и&nbsp;переиспользуемые компоненты для&nbsp;сложных цифровых продуктов</li>
-            <li>Координировала работу проектной команды из&nbsp;пяти специалистов, синхронизируя дизайн, контент и&nbsp;разработку</li>
-            <li>Проводила UX/UI-воркшопы для&nbsp;начинающих дизайнеров</li>
-          </ul>
-        </div>
+        <div class="mt-block"><ul><li>Спроектировала с нуля fintech-сервис «Контракт»: от продуктовой логики до интерфейсов</li><li>Сделала дизайн-систему для 4 направлений агентства: сборка макетов ускорилась в 2 раза</li><li>Руковожу командой из 5 дизайнеров, веду воркшопы и дизайн-ревью</li><li>Создала базу знаний с инструкциями, Figma-файлами и типовыми решениями</li></ul></div>
         <div class="mt-block projects">
           <div class="mt-project-grid">
             <div class="mt-project">
@@ -582,22 +560,7 @@
       <div class="mt-item">
         <div class="mt-date">2023&nbsp;— 2025</div>
         <div class="mt-role"><b>Rocket Business</b><span>— UX/UI Designer</span></div>
-        <div class="mt-block duties">
-          <div class="mt-label">Обязанности</div>
-          <ul>
-            <li>Разрабатывала корпоративные сайты и&nbsp;цифровые продукты</li>
-            <li>Перестраивала пользовательские сценарии и&nbsp;информационную архитектуру, помогая бизнесу повышать конверсию</li>
-          </ul>
-        </div>
-        <div class="mt-block ach">
-          <div class="mt-label">Достижения</div>
-          <ul>
-            <li>Проекты агентства получили призовые места на&nbsp;Workspace Digital Awards в&nbsp;2024&nbsp;и&nbsp;2025&nbsp;годах: 1-е место за&nbsp;корпоративный сайт Rocket Business, 2-е место за&nbsp;сайт Rocket Dev и&nbsp;1-е место за&nbsp;чат-бот «Rocket Спасибо»</li>
-            <li>Переработала информационную архитектуру корпоративного сайта, улучшив навигацию, структуру кейсов и&nbsp;путь пользователя к&nbsp;отправке заявки</li>
-            <li>Разрабатывала цифровые решения для&nbsp;разных отраслей&nbsp;— от&nbsp;корпоративных сайтов до&nbsp;сервисов в&nbsp;сфере медицины и&nbsp;интерьерного дизайна</li>
-            <li>Проектировала пользовательские сценарии и&nbsp;адаптивные интерфейсы с&nbsp;учётом бизнес-задач, контента и&nbsp;технических ограничений</li>
-          </ul>
-        </div>
+        <div class="mt-block"><ul><li>Переработала архитектуру сайта агентства: конверсия +17%, отказы −14%</li><li>Проектировала корпоративные сайты и продукты, включая медицину и интерьерный дизайн</li><li>Участвовала в проектах с наградами Workspace Digital Awards 2024 и 2025</li><li>Организовывала профессиональные митапы для команды</li></ul></div>
         <div class="mt-block projects">
           <div class="mt-project-grid">
 <div class="mt-project">
@@ -616,21 +579,7 @@
       <div class="mt-item">
         <div class="mt-date">2021&nbsp;— 2023</div>
         <div class="mt-role"><b>UMK</b><span>— Web Designer</span></div>
-        <div class="mt-block duties">
-          <div class="mt-label">Обязанности</div>
-          <ul>
-            <li>Проектировала CRM-системы, сервисы для&nbsp;недвижимости и&nbsp;внутренние продукты</li>
-            <li>Создавала дизайн-системы, сложные пользовательские сценарии и&nbsp;аналитические интерфейсы</li>
-          </ul>
-        </div>
-        <div class="mt-block ach">
-          <div class="mt-label">Достижения</div>
-          <ul>
-            <li>Спроектировала CRM-интерфейсы с&nbsp;Kanban-досками, тайм-трекингом и&nbsp;отчётностью, объединив ключевые рабочие сценарии в&nbsp;единую структуру</li>
-            <li>Разработала дизайн-систему для&nbsp;унификации компонентов и&nbsp;визуальной логики интерфейсов</li>
-            <li>Спроектировала интерактивный каталог недвижимости с&nbsp;шахматкой квартир, фильтрацией по&nbsp;параметрам и&nbsp;отображением стоимости и&nbsp;дополнительных условий</li>
-          </ul>
-        </div>
+        <div class="mt-block"><ul><li>Спроектировала CRM с Kanban, учётом времени и отчётностью: планирование стало вдвое быстрее</li><li>Разработала дизайн-систему внутренних продуктов</li><li>Сделала каталог недвижимости с шахматкой квартир и фильтрами</li></ul></div>
         <div class="mt-block projects">
           <div class="mt-project-grid">
             <div class="mt-project">
@@ -649,19 +598,7 @@
       <div class="mt-item">
         <div class="mt-date">Ранее</div>
         <div class="mt-role"><b>Freelance</b><span>— Graphic Designer, брендинг и&nbsp;digital-материалы</span></div>
-        <div class="mt-block duties">
-          <div class="mt-label">Обязанности</div>
-          <ul>
-            <li>Работала с&nbsp;брендингом, рекламой и&nbsp;digital-материалами для&nbsp;разных компаний</li>
-            <li>Этот опыт сформировал сильную визуальную базу перед переходом в&nbsp;веб</li>
-          </ul>
-        </div>
-        <div class="mt-block ach">
-          <div class="mt-label">Достижения</div>
-          <ul>
-            <li>Часть новых клиентов приходила по&nbsp;рекомендациям&nbsp;— без&nbsp;отдельного маркетинга</li>
-          </ul>
-        </div>
+        <div class="mt-block"><ul><li>Брендинг, реклама и digital-материалы для разных компаний</li><li>Часть новых клиентов приходила по рекомендациям</li></ul></div>
         <div class="mt-block projects">
           <div class="mt-project-grid">
             <div class="mt-project static">
@@ -790,50 +727,7 @@
   </div>
 </section>
 
-<section id="achievements">
-  <div class="wrap">
-    <div class="section-h">Немного гордости</div>
-    <h2 class="section-title">Достижения</h2>
-    <div class="achieve-grid" style="margin-top:8px;">
-      <a class="achieve-card" href="https://workspace.ru/awards/" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Перейти">
-        <div class="achieve-icon">🏆</div>
-        <h3>Призовое место в&nbsp;Workspace Digital Awards</h3>
-        <p>Корпоративный сайт Rocket Business занял 1-е&nbsp;место в&nbsp;номинации «Сайты&nbsp;/&nbsp;Услуги» Workspace Digital Awards.</p>
-        <div class="achieve-meta"><span>Rocket Business · 2024</span><span class="achieve-link">Перейти на&nbsp;сайт WDA<svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a>
-      <div class="achieve-card achieve-card--static">
-        <div class="achieve-icon">🧩</div>
-        <h3>Запустила UX/UI-воркшопы для&nbsp;junior-дизайнеров</h3>
-        <p>Организовала регулярные разборы реальных продуктов и&nbsp;UX-задач, чтобы помогать начинающим дизайнерам развивать проектное мышление и&nbsp;аргументировать решения.</p>
-        <div class="achieve-meta"><span>Efimov · 2025</span></div>
-      </div>
-      <a class="achieve-card" href="cases/fintech.html" data-cursor="view" data-cursor-label="Открыть">
-        <div class="achieve-icon">🎤</div>
-        <h3>Спроектировала финтех-приложение с&nbsp;нуля</h3>
-        <p>Разработала пользовательские сценарии и&nbsp;интерфейсы приложения для&nbsp;P2P-займов&nbsp;— от&nbsp;анализа рисков и&nbsp;логики сделок до&nbsp;подготовки макетов к&nbsp;разработке.</p>
-        <div class="achieve-meta"><span>Efimov · 2025</span><span class="achieve-link">Смотреть кейс<svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a>
-      <div class="achieve-card achieve-card--static">
-        <div class="achieve-icon">🚀</div>
-        <h3>Масштабировала дизайн-систему на&nbsp;несколько продуктов</h3>
-        <p>Создала библиотеку компонентов и&nbsp;токенов, которую переиспользовали в&nbsp;четырёх внутренних продуктах и&nbsp;социальных сетях компании.</p>
-        <div class="achieve-meta"><span>Efimov · 2025</span></div>
-      </div>
-      <div class="achieve-card achieve-card--static">
-        <div class="achieve-icon">🗣️</div>
-        <h3>Вела профессиональные митапы для&nbsp;команды</h3>
-        <p>Организовывала и&nbsp;модерировала внутренние встречи для&nbsp;обмена опытом, обсуждения рабочих вопросов и&nbsp;профессионального развития команды.</p>
-        <div class="achieve-meta"><span>Rocket Business · 2024</span></div>
-      </div>
-      <div class="achieve-card achieve-card--static">
-        <div class="achieve-icon">🤝</div>
-        <h3>Систематизировала знания команды</h3>
-        <p>Создала общую базу проектных материалов, инструкций, Figma-файлов и&nbsp;решений типовых задач, чтобы упростить поиск информации и&nbsp;работу с&nbsp;накопленным опытом.</p>
-        <div class="achieve-meta"><span>Efimov · 2026</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 
 <section id="testimonials">
@@ -872,28 +766,8 @@
   </div>
 </section>
 
-<section id="contact" class="contact-dark">
-  <div class="wrap contact-section">
-    <div class="eyebrow">Открыта к&nbsp;предложениям</div>
-    <h2>Готовы предложить оффер?</h2>
-    <p style="font-size:14px;">Отвечаю в&nbsp;течение пары часов. Открыта к&nbsp;full-time, контракту и&nbsp;разовым&nbsp;проектам.</p>
-    <div class="hero-actions">
-      <a href="https://t.me/uxuiangelina" class="btn btn-primary" data-cursor="hover">Написать в&nbsp;Telegram</a>
-      <a href="mailto:uxuiangelina@yandex.ru" class="btn btn-ghost-dark" data-cursor="hover">Написать на&nbsp;почту</a>
-    </div>
-  </div>
-</section>
-
-<footer class="footer-dark">
-  <div class="wrap">
-    <span>©&nbsp;2026&nbsp;· Angelina&nbsp;Masalova</span>
-    <ul class="footer-links">
-      <li><a href="mailto:uxuiangelina@yandex.ru">E-mail</a></li>
-      <li><a href="https://t.me/uxuiangelina">Telegram</a></li>
-      <li><a href="https://wa.me/79996941608">Whatsapp</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="end"><div class="w"><h2>Обсудим вашу задачу?</h2><p>Отвечаю в течение пары часов. Открыта к full-time, контракту и разовым проектам.</p><div class="btns"><a class="btn" href="https://t.me/uxuiangelina">Написать в Telegram</a><a class="btn alt" href="mailto:uxuiangelina@yandex.ru">Написать на почту</a></div>
+<div class="foot"><span>© 2026 Ангелина Масалова</span><a href="https://wa.me/79996941608">WhatsApp</a></div></div></footer>
 
 <div class="lightbox" id="lightbox">
   <div class="lightbox-close" id="lightboxClose" data-cursor="hover">✕</div>
