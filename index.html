@@ -82,7 +82,7 @@
   .status-line span { color: rgba(241, 240, 238, 0.35); }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
   h1.hero-title { font-size: clamp(52px, 11.2vw, 156px); font-weight: 500; letter-spacing: -0.068em; line-height: 0.86; text-transform: uppercase; color: var(--ink); }
-  h1.hero-title span { display: block; margin-left: min(11vw, 128px); font-size: 0.56em; letter-spacing: -0.055em; color: var(--acc); margin-top: 0.14em; }
+  h1.hero-title span { display: block; margin-left: min(11vw, 128px); font-size: 0.56em; letter-spacing: -0.055em; color: var(--ink); margin-top: 0.14em; }
   @media (max-width: 640px) { h1.hero-title span { margin-left: 0; font-size: 0.46em; } }
   .hero-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; flex-wrap: wrap; margin-top: 48px; }
   .hero-intro p { max-width: 44ch; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; color: #c4c1be; }
@@ -92,17 +92,52 @@
   .nums b { display: block; font-size: clamp(34px, 4.4vw, 58px); font-weight: 500; letter-spacing: -0.055em; line-height: 1; color: var(--ink); margin-bottom: 10px; }
   .nums span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--mut); max-width: 24ch; }
 
-  /* ===== Dual-row clickable marquee wall ===== */
-  .wall-wrap { overflow: hidden; padding: 28px 0 56px; }
-  .wall-row { display: flex; gap: 18px; width: max-content; margin-bottom: 18px; animation: marqL 24s linear infinite; }
-  .wall-row.rev { animation-name: marqR; animation-duration: 28s; }
-  .wall-wrap:hover .wall-row { animation-play-state: paused; }
-  .wall-card { flex: 0 0 auto; width: 340px; aspect-ratio: 16 / 10; border-radius: 3px; overflow: hidden; border: 1px solid var(--line-soft); background: var(--card); transition: border-color 0.25s ease, transform 0.35s var(--ease); }
-  .wall-card:hover { border-color: var(--acc); transform: scale(1.02); }
-  .wall-card img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 640px) { .wall-card { width: 240px; } }
-  @keyframes marqL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @keyframes marqR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  /* ===== Dual-row tilted clickable marquee wall ===== */
+  .wall-wrap { overflow: hidden; padding: 64px 0 96px; }
+  .wall-tilt { margin: 0 -8%; transform: rotate(-4deg); display: flex; flex-direction: column; gap: 20px; }
+  .wall-row { display: flex; gap: 20px; padding-right: 20px; width: max-content; will-change: transform; animation: marqL 22s linear infinite; }
+  .wall-row.rev { animation-name: marqR; animation-duration: 26s; }
+  .wall-row:hover, .wall-row:focus-within { animation-play-state: paused; }
+  .wall-card {
+    position: relative; flex: 0 0 auto; width: 404px; height: 268px;
+    border-radius: 6px; overflow: hidden; border: 1px solid rgba(241, 240, 238, 0.15);
+    background: var(--card); display: block;
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .wall-card:hover, .wall-card:focus-visible {
+    transform: translateY(-4px); border-color: var(--acc);
+    box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.85);
+  }
+  .wall-card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88); transition: transform 0.5s var(--ease), filter 0.3s ease; }
+  .wall-card:hover img, .wall-card:focus-visible img { transform: scale(1.05); filter: saturate(1); }
+  .wall-overlay {
+    pointer-events: none; position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+    background: linear-gradient(to top, rgba(16, 16, 16, 0.92), rgba(16, 16, 16, 0.3) 55%, transparent);
+    opacity: 0; transition: opacity 0.25s ease;
+  }
+  .wall-card:hover .wall-overlay, .wall-card:focus-visible .wall-overlay { opacity: 1; }
+  .wall-tag { font-size: 12px; font-weight: 500; color: var(--acc); }
+  .wall-meta { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .wall-name { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wall-arrow {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 999px;
+    background: var(--acc); color: #101010;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; transition: transform 0.25s var(--ease);
+  }
+  .wall-card:hover .wall-arrow { transform: translate(2px, -2px); }
+  @media (max-width: 760px) {
+    .wall-wrap { padding: 40px 0 64px; }
+    .wall-tilt { gap: 14px; }
+    .wall-row { gap: 14px; padding-right: 14px; }
+    .wall-card { width: 240px; height: 160px; }
+    .wall-overlay { padding: 14px; }
+    .wall-name { font-size: 14px; }
+    .wall-arrow { width: 28px; height: 28px; font-size: 13px; }
+  }
+  @keyframes marqL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+  @keyframes marqR { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 
   /* ===== Sticky overlapping "картотека" case stack ===== */
   section.work { padding: 64px 0 112px; }
@@ -274,26 +309,28 @@
     </div>
   </section>
 
-  <div class="wall-wrap" aria-label="Превью проектов">
-    <div class="wall-row">
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech15.jpg" alt="Fintech" loading="lazy"></a>
-      <a class="wall-card" href="cases/construct.html"><img src="images/construct/construct07.jpg" alt="Конструктор" loading="lazy"></a>
-      <a class="wall-card" href="cases/zebra.html"><img src="images/zebra/zebra1.jpg" alt="ТСД Zebra" loading="lazy"></a>
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech12.jpg" alt="Fintech" loading="lazy"></a>
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech15.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/construct.html"><img src="images/construct/construct07.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/zebra.html"><img src="images/zebra/zebra1.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech12.jpg" alt="" loading="lazy"></a>
-    </div>
-    <div class="wall-row rev">
-      <a class="wall-card" href="cases/care.html"><img src="images/care/care1.jpg" alt="Клиника семейного здоровья" loading="lazy"></a>
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech14.jpg" alt="Fintech" loading="lazy"></a>
-      <a class="wall-card" href="cases/construct.html"><img src="images/construct/construct010.jpg" alt="Конструктор" loading="lazy"></a>
-      <a class="wall-card" href="cases/zebra.html"><img src="images/zebra/zebra11.jpg" alt="ТСД Zebra" loading="lazy"></a>
-      <a class="wall-card" href="cases/care.html"><img src="images/care/care1.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/fintech.html"><img src="images/fintech/fintech14.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/construct.html"><img src="images/construct/construct010.jpg" alt="" loading="lazy"></a>
-      <a class="wall-card" href="cases/zebra.html"><img src="images/zebra/zebra11.jpg" alt="" loading="lazy"></a>
+  <div class="wall-wrap" aria-label="Скриншоты проектов — нажмите на любой, чтобы открыть кейс">
+    <div class="wall-tilt">
+      <div class="wall-row">
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа"><img src="images/fintech/fintech15.jpg" alt="Интерфейс P2P fintech-сервиса — экран сделки"><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/construct.html" aria-label="Открыть кейс: Спецтехника B2B"><img src="images/construct/construct07.jpg" alt="B2B-каталог и конфигуратор спецтехники"><span class="wall-overlay"><span class="wall-tag">E-commerce</span><span class="wall-meta"><span class="wall-name">Спецтехника B2B</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/zebra.html" aria-label="Открыть кейс: Терминалы Zebra"><img src="images/zebra/zebra1.jpg" alt="Приложение для терминалов Zebra — склад и доставка"><span class="wall-overlay"><span class="wall-tag">Логистика</span><span class="wall-meta"><span class="wall-name">Терминалы Zebra</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа"><img src="images/fintech/fintech12.jpg" alt="Интерфейс P2P fintech-сервиса — верификация и статусы"><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа" tabindex="-1"><img src="images/fintech/fintech15.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/construct.html" aria-label="Открыть кейс: Спецтехника B2B" tabindex="-1"><img src="images/construct/construct07.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">E-commerce</span><span class="wall-meta"><span class="wall-name">Спецтехника B2B</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/zebra.html" aria-label="Открыть кейс: Терминалы Zebra" tabindex="-1"><img src="images/zebra/zebra1.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Логистика</span><span class="wall-meta"><span class="wall-name">Терминалы Zebra</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа" tabindex="-1"><img src="images/fintech/fintech12.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+      </div>
+      <div class="wall-row rev">
+        <a class="wall-card" href="cases/care.html" aria-label="Открыть кейс: Клиника семейного здоровья"><img src="images/care/care1.jpg" alt="Сайт многопрофильной клиники семейного здоровья"><span class="wall-overlay"><span class="wall-tag">Медицина</span><span class="wall-meta"><span class="wall-name">Клиника семейного здоровья</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа"><img src="images/fintech/fintech14.jpg" alt="Мобильное приложение займа — договор и передача денег"><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/construct.html" aria-label="Открыть кейс: Спецтехника B2B"><img src="images/construct/construct010.jpg" alt="Личный кабинет и подбор совместимого оборудования"><span class="wall-overlay"><span class="wall-tag">E-commerce</span><span class="wall-meta"><span class="wall-name">Спецтехника B2B</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/zebra.html" aria-label="Открыть кейс: Терминалы Zebra"><img src="images/zebra/zebra11.jpg" alt="Интерфейс сканирования и проверки IMEI на складе"><span class="wall-overlay"><span class="wall-tag">Логистика</span><span class="wall-meta"><span class="wall-name">Терминалы Zebra</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/care.html" aria-label="Открыть кейс: Клиника семейного здоровья" tabindex="-1"><img src="images/care/care1.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Медицина</span><span class="wall-meta"><span class="wall-name">Клиника семейного здоровья</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/fintech.html" aria-label="Открыть кейс: P2P-сервис займа" tabindex="-1"><img src="images/fintech/fintech14.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Fintech</span><span class="wall-meta"><span class="wall-name">P2P-сервис займа</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/construct.html" aria-label="Открыть кейс: Спецтехника B2B" tabindex="-1"><img src="images/construct/construct010.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">E-commerce</span><span class="wall-meta"><span class="wall-name">Спецтехника B2B</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+        <a class="wall-card" href="cases/zebra.html" aria-label="Открыть кейс: Терминалы Zebra" tabindex="-1"><img src="images/zebra/zebra11.jpg" alt=""><span class="wall-overlay"><span class="wall-tag">Логистика</span><span class="wall-meta"><span class="wall-name">Терминалы Zebra</span><span class="wall-arrow" aria-hidden="true">↗</span></span></span></a>
+      </div>
     </div>
   </div>
 
