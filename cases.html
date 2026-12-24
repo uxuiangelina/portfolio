@@ -264,7 +264,7 @@
 const IMG_BASE = 'images/';
 function coverUrl(c){ const file = /\.\w+$/.test(c.cover) ? c.cover : c.cover + '.jpg'; return IMG_BASE + (file.indexOf('/') > -1 ? file : encodeURIComponent(c.slug) + '/' + file); }
 function handleImgError(el){ var p = el.parentNode; if (!p || p.querySelector('.img-fallback')) return; el.style.display = 'none'; var fb = document.createElement('div'); fb.className = 'img-fallback'; fb.textContent = 'Изображение скоро появится'; p.appendChild(fb); }
-const CASE_SLUGS = ["construct", "care", "fintech", "zebra", "mask", "mebel", "souz", "pettech"];
+const CASE_SLUGS = ["construct", "care", "fintech", "zebra", "mask", "mebel", "souz", "pettech", "nutrition"];
 const CASES_FALLBACK = [
   {"slug": "construct", "title": "Интернет-магазин строительной техники: каталог, конфигуратор и&nbsp;личный кабинет", "cover": "construct/construct1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["B2B"]},
   {"slug": "care", "title": "Сайт многопрофильной клиники семейного здоровья", "cover": "care/care1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["Медицина"]},
@@ -272,7 +272,8 @@ const CASES_FALLBACK = [
   {"slug": "zebra", "title": "Мобильное приложение для управления складскими и курьерскими процессами", "cover": "zebra/zebra1.jpg", "product": ["Android-приложение"], "activity": ["UX/UI Design"], "industry": ["Логистика", "E-commerce", "B2B"]},
   {"slug": "mask", "title": "Интернет-магазин мебели с каталогом, поиском и гибкой системой фильтрации", "cover": "mask/mask1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["E-commerce"]},
   {"slug": "mebel", "title": "Сайт мебельного магазина: каталог, проекты и&nbsp;индивидуальный подбор", "cover": "mebel1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["E-commerce"]},
-  {"slug": "souz", "title": "ERP и веб-портал для управления недвижимостью, продажами и ипотечными сделками", "cover": "souz/souz1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["Недвижимость"]}
+  {"slug": "souz", "title": "ERP и веб-портал для управления недвижимостью, продажами и ипотечными сделками", "cover": "souz/souz1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["Недвижимость"]},
+  {"slug": "nutrition", "title": "Nutrition: сайт-справочник по&nbsp;кормовым добавкам", "cover": "nutrition/nutrition1.jpg", "product": ["Сайт"], "activity": ["UX/UI Design"], "industry": ["Агропромышленность"]}
 ];
 const INDUSTRY_MAP = { "B2B / Спецтехника": ["B2B"], "E-commerce / Мебель": ["E-commerce"], "Logistics / E-commerce": ["Логистика", "E-commerce", "B2B"], "Real Estate": ["Недвижимость"] };
 function normIndustry(arr){ const out = []; arr.forEach(v => (INDUSTRY_MAP[String(v).replace(/&nbsp;/g, ' ')] || [v]).forEach(x => { if (out.indexOf(x) < 0) out.push(x); })); return out; }
