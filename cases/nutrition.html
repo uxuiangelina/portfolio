@@ -289,22 +289,7 @@
   .inline-img { position: relative; margin: 32px 0 44px; border-radius: 4px; overflow: hidden; background: var(--soft); border: 1px solid var(--line-soft); cursor: zoom-in; }
   .inline-img img { width: 100%; height: auto; transition: transform 0.65s var(--ease); }
   .inline-img:hover img { transform: scale(1.012); }
-  .carousel { position: relative; margin: 32px 0 44px; border-radius: 4px; overflow: hidden; background: var(--soft); border: 1px solid var(--line-soft); }
-  .car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .car-track::-webkit-scrollbar { display: none; }
-  .car-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
-  .car-slide img { width: 100%; height: auto; display: block; }
-  .car-counter { position: absolute; top: 14px; right: 14px; z-index: 3; padding: 4px 10px; border-radius: 2px; background: rgba(16, 16, 16, 0.8); border: 1px solid var(--line); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); pointer-events: none; }
-  .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 4px; border: 1px solid var(--line); background: rgba(16, 16, 16, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease); }
-  .car-btn svg { width: 18px; height: 18px; pointer-events: none; }
-  .car-btn.prev { left: 14px; }
-  .car-btn.next { right: 14px; }
-  .car-btn:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
-  .car-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-  .car-dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
-  .car-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: rgba(241, 240, 238, 0.42); cursor: pointer; transition: width 0.25s var(--ease), background 0.25s var(--ease); }
-  .car-dot.active { width: 24px; background: var(--acc); }
-  @media (max-width: 640px) { .car-btn { width: 34px; height: 34px; } .car-btn.prev { left: 8px; } .car-btn.next { right: 8px; } article.case-body h2 { margin-top: 64px; } }
+  @media (max-width: 640px) { article.case-body h2 { margin-top: 64px; } }
   .img-fallback { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 280px; background: var(--soft); color: var(--mut); font-size: 13px; font-weight: 500; border: 1px dashed var(--line); }
   .lightbox { position: fixed; inset: 0; z-index: 11000; background: rgba(10, 10, 10, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 64px 72px; opacity: 0; visibility: hidden; transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease); }
   .lightbox.open { opacity: 1; visibility: visible; }
@@ -542,69 +527,12 @@ function handleImgError(el){
   fb.textContent = 'Изображение скоро появится';
   parent.appendChild(fb);
 }
-function imgs(){
-  var names = Array.prototype.slice.call(arguments);
-  if (names.length === 1) {
-    var src = img(names[0]);
-    return '<div class="inline-img reveal" data-zoom="' + src + '">' +
-      '<img src="' + src + '" alt="" loading="lazy" onerror="handleImgError(this)">' +
-      '<span class="zoom-hint">Открыть ↗</span></div>';
-  }
-  return '<div class="carousel reveal">' +
-    '<span class="car-counter">1 / ' + names.length + '</span>' +
-    '<div class="car-track">' +
-      names.map(function(n){
-        var s = img(n);
-        return '<div class="car-slide" data-zoom="' + s + '"><img src="' + s + '" alt="" loading="lazy" onerror="handleImgError(this)"></div>';
-      }).join('') +
-    '</div>' +
-    '<button type="button" class="car-btn prev" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-    '<button type="button" class="car-btn next" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
-    '<div class="car-dots">' +
-      names.map(function(n, i){
-        return '<button type="button" class="car-dot' + (i === 0 ? ' active' : '') + '" data-i="' + i + '" aria-label="Слайд ' + (i + 1) + '"></button>';
-      }).join('') +
-    '</div></div>';
+function imgs(name){
+  var src = img(name);
+  return '<div class="inline-img reveal" data-zoom="' + src + '">' +
+    '<img src="' + src + '" alt="" loading="lazy" onerror="handleImgError(this)">' +
+    '<span class="zoom-hint">Открыть ↗</span></div>';
 }
-(function(){
-  function jump(t, pos){ if (!t.clientWidth) return; var b = t.style.scrollBehavior; t.style.scrollBehavior = 'auto'; t.scrollLeft = pos * t.clientWidth; t.style.scrollBehavior = b; }
-  function pos(t){ return t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 1; }
-  function setup(car){
-    if (car.dataset.ready) return;
-    var t = car.querySelector('.car-track'), n = t.children.length;
-    if (n < 2) return;
-    var head = t.children[n - 1].cloneNode(true), tail = t.children[0].cloneNode(true);
-    [head, tail].forEach(function(c){ c.setAttribute('aria-hidden', 'true'); c.dataset.clone = '1'; var im = c.querySelector('img'); if (im) im.removeAttribute('loading'); });
-    t.insertBefore(head, t.firstChild);
-    t.appendChild(tail);
-    car.dataset.ready = '1'; car.dataset.n = n; car.dataset.i = 0; jump(t, 1);
-  }
-  function realIndex(car, p){ var n = +car.dataset.n; return ((p - 1) % n + n) % n; }
-  function paint(car){
-    var t = car.querySelector('.car-track'), n = +car.dataset.n, i = realIndex(car, pos(t));
-    car.dataset.i = i;
-    car.querySelectorAll('.car-dot').forEach(function(d, k){ d.classList.toggle('active', k === i); });
-    var cnt = car.querySelector('.car-counter'); if (cnt) cnt.textContent = (i + 1) + ' / ' + n;
-  }
-  function settle(car){ var t = car.querySelector('.car-track'), n = +car.dataset.n, p = pos(t); if (p === 0) jump(t, n); else if (p === n + 1) jump(t, 1); paint(car); }
-  function go(car, p){ var t = car.querySelector('.car-track'), n = +car.dataset.n; if (!t.clientWidth) return; settle(car); p = Math.max(0, Math.min(n + 1, p)); t.scrollTo({ left: p * t.clientWidth, behavior: 'smooth' }); }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('.car-btn, .car-dot'); if (!b) return;
-    e.stopPropagation();
-    var car = b.closest('.carousel'); setup(car); var t = car.querySelector('.car-track');
-    if (b.classList.contains('car-dot')) go(car, +b.dataset.i + 1); else go(car, pos(t) + (+b.dataset.dir));
-  });
-  var timers = new WeakMap();
-  document.addEventListener('scroll', function(e){
-    var t = e.target; if (!t.classList || !t.classList.contains('car-track')) return;
-    var car = t.parentNode; if (!car.dataset.ready) return;
-    paint(car); clearTimeout(timers.get(car)); timers.set(car, setTimeout(function(){ settle(car); }, 90));
-  }, true);
-  window.addEventListener('resize', function(){
-    document.querySelectorAll('.carousel[data-ready]').forEach(function(car){ jump(car.querySelector('.car-track'), (+car.dataset.i) + 1); });
-  });
-  window.initCarousels = function(){ document.querySelectorAll('.carousel').forEach(setup); };
-})();
 
 // ============ ЭТОТ КЕЙС (всё содержимое страницы) ============
 setImgDir('nutrition'); // картинки берутся из images/nutrition/
@@ -635,7 +563,6 @@ const CASE = {
 
       <h2>Материалы и&nbsp;требования</h2>
       <p>Я изучила все буклеты и&nbsp;обсудила с&nbsp;клиентом его ожидания и&nbsp;цели. Главным требованием стала адаптация печатных материалов в&nbsp;удобный онлайн-формат.</p>
-      
 
       <h2>Структура</h2>
       <p>Я предложила структуру с&nbsp;чётким разделением по&nbsp;категориям кормовых добавок. Каждая категория получила отдельную страницу с&nbsp;подробным описанием и&nbsp;полезными данными, поэтому сайт работает как небольшой справочник.</p>
@@ -775,7 +702,6 @@ function initLightbox(){
   function collect(){
     var seen = new Set(); items = [];
     document.querySelectorAll('[data-zoom]').forEach(function(el){
-      if (el.dataset.clone === '1') return;
       var src = el.dataset.zoom; if (!src || seen.has(src)) return;
       seen.add(src); items.push(src);
     });
@@ -789,7 +715,6 @@ function initLightbox(){
   function open(src){ collect(); var idx = items.indexOf(src); show(idx > -1 ? idx : 0); lb.classList.add('open'); document.body.classList.add('lb-open'); }
   function close(){ lb.classList.remove('open'); document.body.classList.remove('lb-open'); }
   document.addEventListener('click', function(e){
-    if (e.target.closest('.car-btn, .car-dot')) return;
     var trigger = e.target.closest('[data-zoom]'); if (!trigger || trigger.querySelector('.img-fallback')) return;
     open(trigger.dataset.zoom);
   });
@@ -802,7 +727,7 @@ function initLightbox(){
     if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(current - 1); else if (e.key === 'ArrowRight') show(current + 1);
   });
 }
-render(); initCarousels(); initTOC(); initReveals(); initLightbox();
+render(); initTOC(); initReveals(); initLightbox();
 
 // Header scroll state & progress bar
 (function(){
